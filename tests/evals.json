@@ -59,7 +59,7 @@
       "expect": "no-trigger",
       "lane": "interactive",
       "prompt": "what's the input price for that model on Requesty?",
-      "why": "single fact lookup; manifest row check happens inside the gauntlet, not on its own"
+      "why": "single-fact lookup; description's NOT-for says answer price/spec lookups directly, no gauntlet"
     }
   ],
   "results": []
