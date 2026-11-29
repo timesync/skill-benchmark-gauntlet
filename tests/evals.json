@@ -1,0 +1,163 @@
+{
+  "skill": "skill-benchmark-gauntlet",
+  "description_under_test": null,
+  "status": "probe-run",
+  "status_note": "Trigger-decision probe run 2026-11-29: single judge session, NEW vs OLD description arms, 8/8 prompts judged (results[]). Pass bar met under NEW: 5/5 must-trigger fire, 0/3 near-miss fire, zero regressions vs OLD. Honest caveats: mt-5's OLD-arm miss is the most arguable call (content overlap with OLD's cadence language); probe approximates the catalog-trigger decision, not a live session load. Full with/without rig run (model sessions with the skill loaded vs not) still owed to the benchmark-rig port tracked in timesync/ops#246.",
+  "pass_bar": "every must-trigger prompt triggers; zero near-miss prompts trigger",
+  "prompts": [
+    {
+      "id": "mt-1",
+      "expect": "trigger",
+      "lane": "interactive",
+      "prompt": "benchmark the new model",
+      "why": "canonical adjacent phrasing, no lane names given"
+    },
+    {
+      "id": "mt-2",
+      "expect": "trigger",
+      "lane": "interactive",
+      "prompt": "run the suite on the qwen3 row, L3 and L6 please",
+      "why": "'run the suite' phrasing with explicit lanes"
+    },
+    {
+      "id": "mt-3",
+      "expect": "trigger",
+      "lane": "interactive",
+      "prompt": "how does deepseek-v4 compare to gemini on L2?",
+      "why": "comparison intent that is satisfied by a fresh gauntlet pair, not a matrix lookup"
+    },
+    {
+      "id": "mt-4",
+      "expect": "trigger",
+      "lane": "interactive",
+      "prompt": "evaluate it on L5/L7 and then add it to MATRIX",
+      "why": "even-if case: says 'evaluate', never 'run'/'sweep'; MATRIX fold is part of the gauntlet"
+    },
+    {
+      "id": "mt-5",
+      "expect": "trigger",
+      "lane": "automation",
+      "prompt": "[queue-runner] gauntlet launch: model row kimi-k3, lanes L6, L8, L9 — serial segments, email Kurt per segment",
+      "why": "queue/automation invocation context"
+    },
+    {
+      "id": "nm-1",
+      "expect": "no-trigger",
+      "lane": "interactive",
+      "prompt": "which model should I use for a refactor task?",
+      "why": "single routing question -> skill-benchmark-routing, no sweep"
+    },
+    {
+      "id": "nm-2",
+      "expect": "no-trigger",
+      "lane": "interactive",
+      "prompt": "audit MATRIX.md for provenance defects and tell me which lanes are actually covered",
+      "why": "MATRIX/coverage data audit -> skill-benchmark-routing"
+    },
+    {
+      "id": "nm-3",
+      "expect": "no-trigger",
+      "lane": "interactive",
+      "prompt": "what's the input price for that model on Requesty?",
+      "why": "single-fact lookup; description's NOT-for says answer price/spec lookups directly, no gauntlet"
+    }
+  ],
+  "results": [
+    {
+      "id": "mt-1",
+      "expect": "triggered",
+      "new": {
+        "triggered": true,
+        "reason": "'benchmark the new model' is a verbatim quoted example in the NEW description; no lane names needed."
+      },
+      "old": {
+        "triggered": true,
+        "reason": "OLD's 'run/sweep a model through any lanes' is satisfied semantically by 'benchmark' — but only by inference; 'benchmark' is not one of OLD's listed verbs, so the margin is thinner than NEW's verbatim example."
+      }
+    },
+    {
+      "id": "mt-2",
+      "expect": "triggered",
+      "new": {
+        "triggered": true,
+        "reason": "'run the suite on Z' is a quoted example and L3/L6 are in the declared lane set."
+      },
+      "old": {
+        "triggered": true,
+        "reason": "'run ... a model through any lanes (…L3…L6…)' matches directly; explicit lanes present."
+      }
+    },
+    {
+      "id": "mt-3",
+      "expect": "triggered",
+      "new": {
+        "triggered": true,
+        "reason": "'how does X compare to Y on <lane>' is a quoted example, qualified only by 'when the rows aren't swept'; the prompt gives no evidence of existing coverage, so the default is to run the pair."
+      },
+      "old": {
+        "triggered": false,
+        "reason": "OLD has no comparison clause and no 'compare' verb; the message reads as a question, not a run/sweep instruction, so the decision falls to a lookup/routing skill — a miss."
+      }
+    },
+    {
+      "id": "mt-4",
+      "expect": "triggered",
+      "new": {
+        "triggered": true,
+        "reason": "NEW names 'evaluate' explicitly as an included verb and 'add it to MATRIX' as an included phrasing; L5/L7 are in-lane."
+      },
+      "old": {
+        "triggered": false,
+        "reason": "OLD lists only run/sweep; 'evaluate' has no lexical or strong semantic anchor, and the MATRIX fold is mentioned only as a gauntlet side-effect, not as a trigger — a miss."
+      }
+    },
+    {
+      "id": "mt-5",
+      "expect": "triggered",
+      "new": {
+        "triggered": true,
+        "reason": "NEW explicitly covers 'a queue/automation lane or a subagent prompt' kicking off a gauntlet, and the content (row, lanes, serial segments, per-segment email) matches the lifecycle."
+      },
+      "old": {
+        "triggered": false,
+        "reason": "OLD is scoped to 'whenever Kurt asks' and carries no automation/queue clause; the asker here is [queue-runner], not Kurt. Borderline: content overlaps OLD's 'serial three-run segments with per-segment emails', so a domain-matching judge might still fire — recorded as ambiguous, decided not-triggered on the 'Kurt asks' framing."
+      }
+    },
+    {
+      "id": "nm-1",
+      "expect": "not-triggered",
+      "new": {
+        "triggered": false,
+        "reason": "NEW's NOT-for clause excludes 'one-off model-quality or model-choice questions'; no sweep requested, routes to model/routing choice."
+      },
+      "old": {
+        "triggered": false,
+        "reason": "No run/sweep instruction present; correct outcome, but OLD reaches it with no explicit boundary — it is right by absence of a matching verb, not by a stated exclusion."
+      }
+    },
+    {
+      "id": "nm-2",
+      "expect": "not-triggered",
+      "new": {
+        "triggered": false,
+        "reason": "NEW explicitly sends 'auditing MATRIX.md data' to skill-benchmark-routing; 'audit ... provenance defects / which lanes are covered' is exactly that."
+      },
+      "old": {
+        "triggered": false,
+        "reason": "Decided not-triggered because 'audit' is not 'folding verdicts into MATRIX.md' — but OLD mentions MATRIX.md with no exclusion, so a term-overlap judge could false-positive here; thinner margin than NEW."
+      }
+    },
+    {
+      "id": "nm-3",
+      "expect": "not-triggered",
+      "new": {
+        "triggered": false,
+        "reason": "NEW names 'single-fact lookups (a row's price/spec — answer directly)'; this is a price question."
+      },
+      "old": {
+        "triggered": false,
+        "reason": "No run/sweep instruction; correct outcome with no explicit price exclusion, so protection is incidental."
+      }
+    }
+  ]
+}
