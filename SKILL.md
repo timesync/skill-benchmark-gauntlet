@@ -1,6 +1,6 @@
 ---
 name: skill-benchmark-gauntlet
-description: Run a model through eval lanes (the benchmark rig) as serial three-run segments with per-segment emails to Kurt. Use whenever Kurt asks to run/sweep a model through any lanes (L2/L3/L5/L6/L7/L8/L9) — covers kickoff-plan emails, segment launches, watching, folding verdicts into MATRIX.md, and results-queue check-offs.
+description: "Run a model through eval lanes (the benchmark rig: L2/L3/L5/L6/L7/L8/L9) as serial three-run segments, emailing Kurt after each segment — kickoff-plan emails, segment launches, watching, folding verdicts into MATRIX.md, results-queue check-offs. Use whenever Kurt asks to benchmark/run/sweep/test/evaluate a model or a model row — 'benchmark the new model', 'run the suite on Z', 'how does X compare to Y', 'add it to MATRIX' — including when a queue/automation lane or a subagent prompt kicks off a gauntlet, even if he says 'test' or 'evaluate' rather than 'run' or 'sweep'. NOT for: one-off questions about how good a model is or which model to use (answer from MATRIX.md/coverage data), or auditing MATRIX.md data and lane packs — use skill-benchmark-routing."
 ---
 
 # Model eval gauntlet (serial segments, per-segment emails)
