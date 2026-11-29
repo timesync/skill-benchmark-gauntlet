@@ -1,0 +1,66 @@
+{
+  "skill": "skill-benchmark-gauntlet",
+  "description_under_test": null,
+  "status": "authored-not-run",
+  "status_note": "Prompts authored per skill-building-guide §7.5; not yet executed with/without the skill. Run after any description change and fill results[].",
+  "pass_bar": "every must-trigger prompt triggers; zero near-miss prompts trigger",
+  "prompts": [
+    {
+      "id": "mt-1",
+      "expect": "trigger",
+      "lane": "interactive",
+      "prompt": "benchmark the new model",
+      "why": "canonical adjacent phrasing, no lane names given"
+    },
+    {
+      "id": "mt-2",
+      "expect": "trigger",
+      "lane": "interactive",
+      "prompt": "run the suite on the qwen3 row, L3 and L6 please",
+      "why": "'run the suite' phrasing with explicit lanes"
+    },
+    {
+      "id": "mt-3",
+      "expect": "trigger",
+      "lane": "interactive",
+      "prompt": "how does deepseek-v4 compare to gemini on L2?",
+      "why": "comparison intent that is satisfied by a fresh gauntlet pair, not a matrix lookup"
+    },
+    {
+      "id": "mt-4",
+      "expect": "trigger",
+      "lane": "interactive",
+      "prompt": "evaluate it on L5/L7 and then add it to MATRIX",
+      "why": "even-if case: says 'evaluate', never 'run'/'sweep'; MATRIX fold is part of the gauntlet"
+    },
+    {
+      "id": "mt-5",
+      "expect": "trigger",
+      "lane": "automation",
+      "prompt": "[queue-runner] gauntlet launch: model row kimi-k3, lanes L6, L8, L9 — serial segments, email Kurt per segment",
+      "why": "queue/automation invocation context"
+    },
+    {
+      "id": "nm-1",
+      "expect": "no-trigger",
+      "lane": "interactive",
+      "prompt": "which model should I use for a refactor task?",
+      "why": "single routing question -> skill-benchmark-routing, no sweep"
+    },
+    {
+      "id": "nm-2",
+      "expect": "no-trigger",
+      "lane": "interactive",
+      "prompt": "audit MATRIX.md for provenance defects and tell me which lanes are actually covered",
+      "why": "MATRIX/coverage data audit -> skill-benchmark-routing"
+    },
+    {
+      "id": "nm-3",
+      "expect": "no-trigger",
+      "lane": "interactive",
+      "prompt": "what's the input price for that model on Requesty?",
+      "why": "single fact lookup; manifest row check happens inside the gauntlet, not on its own"
+    }
+  ],
+  "results": []
+}
